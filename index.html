@@ -340,6 +340,68 @@ h1 .art-ul path{stroke-width:5}
 @media (prefers-reduced-motion: reduce){.art-grain{display:none}.art-js .art-r{opacity:1;transform:none}.art-ul path{stroke-dashoffset:0}h2 em{text-decoration-color:color-mix(in srgb,var(--haldi) 80%,transparent)}.timeline li::before{display:none}}
 @media (max-width:700px){.art-spice.far{display:none}.art-hint{display:none}}
 </style>
+
+<style id="world">
+/* ---------- media layer ---------- */
+.film{position:relative;height:min(86vh,820px);min-height:520px;overflow:hidden;background:#0d1a12;color:#fff;isolation:isolate}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease;transform:scale(1.04)}
+.film video{opacity:0}.film video.on{opacity:1}
+.film::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 90% at 20% 80%,rgba(8,20,12,.78),rgba(8,20,12,.25) 55%,rgba(8,20,12,.1)),linear-gradient(180deg,rgba(8,20,12,.35),transparent 30%,transparent 60%,rgba(8,20,12,.7))}
+.film .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(36px,6vw,72px)}
+.film .eyebrow{color:rgba(255,255,255,.8)}.film .eyebrow::before{background:var(--haldi)}
+.film h2{color:#fff;font-size:clamp(2.4rem,6.4vw,5.4rem);max-width:15ch;margin-top:14px;letter-spacing:-.03em}
+.film h2 em{color:#F6D27A}
+.film .cap{display:flex;align-items:center;gap:18px;margin-top:26px;flex-wrap:wrap}
+.film .cap b{font:italic 500 clamp(1.1rem,2vw,1.45rem) var(--display);color:#fff;min-height:1.4em;transition:opacity .5s}
+.film .ticks{display:flex;gap:6px}
+.film .ticks i{width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
+.film .ticks i::after{content:"";position:absolute;inset:0;background:#F6D27A;transform-origin:0 50%;transform:scaleX(0)}
+.film .ticks i.done::after{transform:scaleX(1)}
+.film .ticks i.on::after{animation:tick var(--dur,6s) linear forwards}
+@keyframes tick{to{transform:scaleX(1)}}
+.film .credit{position:absolute;right:16px;bottom:12px;z-index:2;font:500 .62rem var(--mono);letter-spacing:.08em;color:rgba(255,255,255,.55)}
+/* photo ribbon */
+.ribbon{padding-block:clamp(28px,4vw,48px);overflow:hidden;background:var(--bg);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ribbon .track{display:flex;gap:18px;width:max-content;animation:ribbon 60s linear infinite}
+.ribbon:hover .track{animation-play-state:paused}
+@keyframes ribbon{to{transform:translateX(-50%)}}
+.ribbon figure{margin:0;width:clamp(180px,22vw,260px);flex:none;transform:rotate(var(--rt,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ribbon figure:hover{transform:rotate(0) translateY(-6px) scale(1.03)}
+.ribbon img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:0 18px 30px -20px rgba(22,60,36,.55);background:var(--bg2)}
+.ribbon figcaption{font:italic 500 1rem var(--display);color:var(--muted);margin-top:10px;padding-left:4px}
+/* care photo */
+#carePanel{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.care-img{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--bg2)}
+.care-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.card.panel:hover .care-img img{transform:scale(1.04)}
+.care-img figcaption{position:absolute;left:12px;bottom:12px;font:500 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+@media (min-width:900px){#carePanel{grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);align-items:start}#carePanel .care-img{grid-column:2;grid-row:1 / span 6;aspect-ratio:4/5;position:sticky;top:96px}}
+/* kitchen reels */
+.kitchen{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media (min-width:900px){.kitchen{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.phones{display:flex;justify-content:center;gap:clamp(14px,3vw,28px);align-items:flex-end}
+.phone{position:relative;width:clamp(150px,22vw,240px);aspect-ratio:9/19;border-radius:34px;padding:9px;background:linear-gradient(160deg,#2b3a32,#101a14);box-shadow:0 40px 60px -34px rgba(16,40,24,.7),inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone:nth-child(2){transform:translateY(-28px)}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block;background:#1b2a21}
+.phone::before{content:"";position:absolute;top:16px;left:50%;width:30%;height:16px;border-radius:10px;background:#0b130e;transform:translateX(-50%);z-index:2}
+.phone .tag{position:absolute;left:18px;bottom:18px;z-index:2;font:500 .68rem var(--mono);letter-spacing:.06em;color:#fff;background:rgba(10,20,14,.55);padding:5px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center}
+.checks img{width:54px;height:54px;border-radius:14px;object-fit:cover}
+.checks b{display:block;font-family:var(--display);font-size:1.08rem}
+.checks span{color:var(--muted);font-size:.92rem}
+/* about photo */
+.about-photo{margin:30px 0 0;position:relative}
+.about-photo img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:22px;display:block;box-shadow:var(--shadow)}
+.about-photo figcaption{position:absolute;right:-10px;bottom:-16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font:italic 500 1rem var(--display);color:var(--leaf);box-shadow:var(--shadow);transform:rotate(-2deg)}
+/* world: a market behind the clocks */
+#global{position:relative;overflow:hidden}
+#global::before{content:"";position:absolute;inset:0;background:var(--market) center/cover no-repeat;opacity:.11;filter:saturate(.8)}
+#global .wrap{position:relative}
+.media-credit{font:500 .7rem var(--mono);color:var(--muted);letter-spacing:.04em}
+@media (prefers-reduced-motion: reduce){.ribbon .track{animation:none}.film video{display:none}}
+@media (max-width:700px){.film{height:78vh;min-height:480px}.phone:nth-child(2){transform:translateY(-16px)}.about-photo figcaption{right:8px}}
+</style>
 </head>
 <body>
 
@@ -381,6 +443,18 @@ h1 .art-ul path{stroke-width:5}
       <div class="chip-float chip-b"><i>10y</i><div><b>In practice</b><small>India and abroad</small></div></div>
     </div>
   </div>
+</section>
+
+<section class="film" id="film" aria-label="Home kitchens">
+  <img class="poster" src="media/thali-1600.webp" alt="" aria-hidden="true">
+  <video muted playsinline preload="none" aria-hidden="true"></video>
+  <video muted playsinline preload="none" aria-hidden="true"></video>
+  <div class="wrap">
+    <p class="eyebrow">From your kitchen</p>
+    <h2>Not a diet chart. <em>Your food, rebalanced.</em></h2>
+    <div class="cap"><span class="ticks"><i></i><i></i><i></i><i></i></span><b id="filmCap">The tadka stays.</b></div>
+  </div>
+  <span class="credit">Film: Pexels</span>
 </section>
 
 <section id="plate" class="sec alt">
@@ -432,6 +506,8 @@ h1 .art-ul path{stroke-width:5}
     </ol>
   </div>
 </section>
+
+<div class="ribbon" aria-label="Everyday Indian food"><div class="track"><figure style="--rt:-2deg"><img src="media/thali-520.webp" alt="The steel thali" loading="lazy" width="520" height="650"><figcaption>The steel thali</figcaption></figure><figure style="--rt:1.5deg"><img src="media/dal-520.webp" alt="Dal, every day" loading="lazy" width="520" height="650"><figcaption>Dal, every day</figcaption></figure><figure style="--rt:-1deg"><img src="media/sprouts-520.webp" alt="Sprout chaat" loading="lazy" width="520" height="650"><figcaption>Sprout chaat</figcaption></figure><figure style="--rt:2deg"><img src="media/millet-520.webp" alt="Millets, measured" loading="lazy" width="520" height="650"><figcaption>Millets, measured</figcaption></figure><figure style="--rt:-1.5deg"><img src="media/fruit-520.webp" alt="Fruit before sweets" loading="lazy" width="520" height="650"><figcaption>Fruit before sweets</figcaption></figure><figure style="--rt:1deg"><img src="media/salad-520.webp" alt="Half the plate, green" loading="lazy" width="520" height="650"><figcaption>Half the plate, green</figcaption></figure><figure style="--rt:-2deg"><img src="media/rotistack-520.webp" alt="Roti stays" loading="lazy" width="520" height="650"><figcaption>Roti stays</figcaption></figure><figure style="--rt:1.5deg"><img src="media/palak-520.webp" alt="Palak paneer" loading="lazy" width="520" height="650"><figcaption>Palak paneer</figcaption></figure><figure style="--rt:-1deg"><img src="media/leaf-520.webp" alt="Banana-leaf Sunday" loading="lazy" width="520" height="650"><figcaption>Banana-leaf Sunday</figcaption></figure><figure style="--rt:2deg"><img src="media/kulhad-520.webp" alt="Chai, less sugar" loading="lazy" width="520" height="650"><figcaption>Chai, less sugar</figcaption></figure><figure aria-hidden="true" style="--rt:-2deg"><img src="media/thali-520.webp" alt="The steel thali" loading="lazy" width="520" height="650"><figcaption>The steel thali</figcaption></figure><figure aria-hidden="true" style="--rt:1.5deg"><img src="media/dal-520.webp" alt="Dal, every day" loading="lazy" width="520" height="650"><figcaption>Dal, every day</figcaption></figure><figure aria-hidden="true" style="--rt:-1deg"><img src="media/sprouts-520.webp" alt="Sprout chaat" loading="lazy" width="520" height="650"><figcaption>Sprout chaat</figcaption></figure><figure aria-hidden="true" style="--rt:2deg"><img src="media/millet-520.webp" alt="Millets, measured" loading="lazy" width="520" height="650"><figcaption>Millets, measured</figcaption></figure><figure aria-hidden="true" style="--rt:-1.5deg"><img src="media/fruit-520.webp" alt="Fruit before sweets" loading="lazy" width="520" height="650"><figcaption>Fruit before sweets</figcaption></figure><figure aria-hidden="true" style="--rt:1deg"><img src="media/salad-520.webp" alt="Half the plate, green" loading="lazy" width="520" height="650"><figcaption>Half the plate, green</figcaption></figure><figure aria-hidden="true" style="--rt:-2deg"><img src="media/rotistack-520.webp" alt="Roti stays" loading="lazy" width="520" height="650"><figcaption>Roti stays</figcaption></figure><figure aria-hidden="true" style="--rt:1.5deg"><img src="media/palak-520.webp" alt="Palak paneer" loading="lazy" width="520" height="650"><figcaption>Palak paneer</figcaption></figure><figure aria-hidden="true" style="--rt:-1deg"><img src="media/leaf-520.webp" alt="Banana-leaf Sunday" loading="lazy" width="520" height="650"><figcaption>Banana-leaf Sunday</figcaption></figure><figure aria-hidden="true" style="--rt:2deg"><img src="media/kulhad-520.webp" alt="Chai, less sugar" loading="lazy" width="520" height="650"><figcaption>Chai, less sugar</figcaption></figure></div></div>
 
 <section id="care" class="sec alt">
   <div class="wrap">
@@ -542,6 +618,27 @@ h1 .art-ul path{stroke-width:5}
   </div>
 </section>
 
+<section id="kitchen" class="sec">
+  <div class="wrap kitchen">
+    <div>
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">In the kitchen</p>
+        <h2>Every plan gets cooked, <em>not just written.</em></h2>
+        <p class="lede">Your plan is built from dishes your family already makes. Three small changes do most of the work.</p>
+      </div>
+      <ul class="checks">
+        <li><img src="media/roti-160.webp" alt="" loading="lazy"><div><b>Roti, counted</b><span>Same atta, a number that fits your goal.</span></div></li>
+        <li><img src="media/dal-160.webp" alt="" loading="lazy"><div><b>A bigger katori of dal</b><span>Protein first, so the meal holds you longer.</span></div></li>
+        <li><img src="media/chop-160.webp" alt="" loading="lazy"><div><b>More sabzi on the board</b><span>Half the plate, in the vegetables you like.</span></div></li>
+      </ul>
+    </div>
+    <div class="phones">
+      <div class="phone"><video muted playsinline loop preload="none" data-src="media/roti-flip-540.mp4" poster="media/roti-600.webp" aria-label="A roti puffing on the tawa"></video><span class="tag">roti, on the tawa</span></div>
+      <div class="phone"><video muted playsinline loop preload="none" data-src="media/dal-bowl.mp4" poster="media/dal-600.webp" aria-label="A bowl of dal"></video><span class="tag">dal, every day</span></div>
+    </div>
+  </div>
+</section>
+
 <section id="global" class="sec alt">
   <div class="wrap world">
     <div>
@@ -592,6 +689,7 @@ h1 .art-ul path{stroke-width:5}
       <p class="lede">In that time I've worked with patients across India and overseas. The lesson that keeps repeating: people follow plans made of food they already love. So I start from your plate and change as little as it takes.</p>
       <blockquote>A good diet is one you're still following next Diwali.</blockquote>
     </div>
+    <div class="about-side">
     <dl class="creds">
       <div><dt>Qualification</dt><dd>Postgraduate, Dietetics &amp; Nutrition Science</dd></div>
       <div><dt>University</dt><dd>Sam Higginbottom University of Agriculture, Technology and Sciences (SHUATS), Allahabad</dd></div>
@@ -599,6 +697,8 @@ h1 .art-ul path{stroke-width:5}
       <div><dt>Patients</dt><dd>India and worldwide, by video consult</dd></div>
       <div><dt>Approach</dt><dd>Home food first. No crash diets, no banned foods without a reason.</dd></div>
     </dl>
+      <figure class="about-photo"><img src="media/dabba-1100.webp" alt="A steel masala dabba with turmeric, chilli, cumin and coriander" loading="lazy"><figcaption>The masala dabba stays.</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -684,6 +784,7 @@ h1 .art-ul path{stroke-width:5}
     <p><strong>Dt. Mausam Ranjan</strong> · Dietitian · PG Dietetics &amp; Nutrition Science, SHUATS Allahabad</p>
     <p><a href="https://www.instagram.com/dietitianmausam" target="_blank" rel="noopener">Instagram @dietitianmausam</a> · mausambhr@gmail.com</p>
     <p>Information on this site is general education and does not replace advice from your own doctor or dietitian.</p>
+    <p class="media-credit">Photos: Unsplash · Films: Pexels · Used under their free licences</p>
     <div class="art-sign"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="var(--steel2)" stroke="var(--steel)" stroke-width="1.5"/><path d="M16 5A11 11 0 0 1 16 27Z" fill="var(--leaf)"/><path d="M16 16L16 5A11 11 0 0 0 5 16Z" fill="var(--haldi)"/><path d="M16 16L5 16A11 11 0 0 0 16 27Z" fill="var(--beet)"/></svg><div><span>Mausam</span><br><small>Half veg · a quarter protein · a quarter grains</small></div></div>
   </div>
 </footer>
@@ -923,6 +1024,44 @@ $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=$('#'+b.dat
 
 <div class="art-grain" aria-hidden="true"></div>
 <button class="art-top" type="button" aria-label="Back to top"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="var(--steel2)" stroke="var(--steel)" stroke-width="1.5"/><path d="M16 5A11 11 0 0 1 16 27Z" fill="var(--leaf)"/><path d="M16 16L16 5A11 11 0 0 0 5 16Z" fill="var(--haldi)"/><path d="M16 16L5 16A11 11 0 0 0 16 27Z" fill="var(--beet)"/></svg></button>
+
+<script id="world-js">
+(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=matchMedia('(max-width:700px)').matches;
+const M='media/';
+/* film: four short kitchen clips, crossfaded */
+const film=document.getElementById('film');
+if(film&&!RM){
+  const clips=[['tadka','The tadka stays.'],['herbs','More sabzi on the board.'],['roti-flip','Roti, counted, not cancelled.'],['chai','Chai, a little less sugar.']];
+  const vids=[...film.querySelectorAll('video')],ticks=[...film.querySelectorAll('.ticks i')],cap=document.getElementById('filmCap');
+  const DUR=6200;let i=0,cur=0,started=false,timer=0;
+  const src=k=>M+k+(small?'-540.mp4':'-960.mp4');
+  function play(n){const v=vids[cur^1];v.src=src(clips[n][0]);v.currentTime=0;
+    const go=()=>{v.play().catch(()=>{});v.classList.add('on');vids[cur].classList.remove('on');cur^=1;
+      ticks.forEach((t,k)=>{t.classList.remove('on');t.classList.toggle('done',k<n)});ticks[n].style.setProperty('--dur',DUR+'ms');void ticks[n].offsetWidth;ticks[n].classList.add('on');
+      cap.style.opacity=0;setTimeout(()=>{cap.textContent=clips[n][1];cap.style.opacity=1},300);
+      clearTimeout(timer);timer=setTimeout(()=>{i=(n+1)%clips.length;play(i)},DUR)};
+    if(v.readyState>=2)go();else v.addEventListener('loadeddata',go,{once:true});v.load()}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;play(0)}else if(started){vids.forEach(v=>e.isIntersecting?(v.classList.contains('on')&&v.play().catch(()=>{})):v.pause())}}),{threshold:.25});
+  io.observe(film);
+}
+/* phones: load and play only when seen */
+const pio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&!RM){v.src=v.dataset.src}v.play&&v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
+document.querySelectorAll('.phone video').forEach(v=>pio.observe(v));
+/* care: a photo for each programme */
+const panel=document.getElementById('carePanel');
+const CARE=[[/weight/i,'salad','Half the plate, green'],[/sugar|diabet/i,'millet','Millets, measured'],[/pcos|thyroid/i,'sprouts','Sprouts and protein'],[/heart|bp|pressure/i,'fruit','Fruit before sweets'],[/digest|gut/i,'dal','Gentle on the gut'],[/mother|child|kid/i,'rotistack','One kitchen, all ages']];
+function careImg(){if(!panel)return;const on=document.querySelector('#careTabs [aria-selected="true"], #careTabs .on, #careTabs button.active');const t=((on&&on.textContent)||panel.textContent||'');
+  const m=CARE.find(c=>c[0].test(t))||CARE[0];let f=panel.querySelector('.care-img');
+  if(!f){f=document.createElement('figure');f.className='care-img';f.innerHTML='<img alt="" loading="lazy"><figcaption></figcaption>';panel.prepend(f)}
+  const img=f.querySelector('img');const want=M+m[1]+'-900.webp';if(!img.src.endsWith(want)){img.style.opacity=0;img.onload=()=>img.style.opacity=1;img.src=want}f.querySelector('figcaption').textContent=m[2]}
+if(panel){new MutationObserver(()=>{if(!panel.querySelector('.care-img'))careImg()}).observe(panel,{childList:true});
+  document.getElementById('careTabs')&&document.getElementById('careTabs').addEventListener('click',()=>setTimeout(careImg,30));careImg()}
+/* world: market photo behind */
+const g=document.getElementById('global');g&&g.style.setProperty('--market',`url(${M}veg-1600.webp)`);
+})();
+</script>
 <script id="art-js">
 (function(){
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, FINE=matchMedia('(pointer:fine)').matches;

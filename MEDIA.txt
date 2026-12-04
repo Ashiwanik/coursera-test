@@ -1,0 +1,3 @@
+Media (photos and films) live on Hostinger under public_html/media/ and are not tracked in git.
+Photos: Unsplash. Films: Pexels. Free licences.
+Build: base index -> mausam_art.py -> mausam_world.py (FirstGlance Studio workspace).
