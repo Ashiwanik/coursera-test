@@ -495,13 +495,13 @@ footer.site p{max-width:64ch}
     <div class="sec-head">
       <p class="eyebrow">Fees</p>
       <h2>Know the cost <em>before the first call.</em></h2>
-      <span class="ph">Fees to be set by the practice</span>
+      <p class="lede">Fees depend on your reports and how long you need support. You get the exact fee in writing before you book, with no surprises later.</p>
     </div>
     <div class="grid3">
-      <article class="flat price path"><span class="who">One session</span><h3>Single consult</h3><span class="n">₹ —</span><ul><li>Assessment and report review</li><li>Written diet plan</li><li>One follow-up message</li></ul></article>
-      <article class="flat price path"><span class="who">4 weeks</span><h3>Reset</h3><span class="n">₹ —</span><ul><li>Everything in a single consult</li><li>Weekly check-ins</li><li>Plan adjusted each week</li></ul></article>
-      <article class="flat price path"><span class="who">12 weeks</span><h3>Full programme</h3><span class="n">₹ —</span><ul><li>Weekly check-ins</li><li>Lab review at start and end</li><li>Maintenance plan at handover</li></ul></article>
-      <article class="flat price path"><span class="who">Household</span><h3>Family plan</h3><span class="n">₹ —</span><ul><li>One kitchen, several goals</li><li>Shared meal framework</li><li>Portions set per person</li></ul></article>
+      <article class="flat price path"><span class="who">One session</span><h3>Single consult</h3><span class="n" style="font-size:1.15rem">Fee on request</span><ul><li>Assessment and report review</li><li>Written diet plan</li><li>One follow-up message</li></ul></article>
+      <article class="flat price path"><span class="who">4 weeks</span><h3>Reset</h3><span class="n" style="font-size:1.15rem">Fee on request</span><ul><li>Everything in a single consult</li><li>Weekly check-ins</li><li>Plan adjusted each week</li></ul></article>
+      <article class="flat price path"><span class="who">12 weeks</span><h3>Full programme</h3><span class="n" style="font-size:1.15rem">Fee on request</span><ul><li>Weekly check-ins</li><li>Lab review at start and end</li><li>Maintenance plan at handover</li></ul></article>
+      <article class="flat price path"><span class="who">Household</span><h3>Family plan</h3><span class="n" style="font-size:1.15rem">Fee on request</span><ul><li>One kitchen, several goals</li><li>Shared meal framework</li><li>Portions set per person</li></ul></article>
     </div>
   </div>
 </section>
@@ -525,20 +525,6 @@ footer.site p{max-width:64ch}
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Patient stories</p>
-      <h2>What changes <em>after twelve weeks.</em></h2>
-      <span class="ph">Sample copy · replace with real, consented reviews</span>
-    </div>
-    <div class="grid3">
-      <article class="flat story"><p>"I expected a list of things to stop eating. I got my own lunch back, in different proportions. My HbA1c came down at the next test."</p><footer>Sample · blood sugar programme</footer></article>
-      <article class="flat story"><p>"We live in Dubai and both work late. The plan was written around our supermarket and our hours. That's why we kept to it."</p><footer>Sample · overseas family plan</footer></article>
-      <article class="flat story"><p>"No one had explained PCOS to me in terms of breakfast before. Small changes, and my cycle is regular again."</p><footer>Sample · PCOS programme</footer></article>
-    </div>
-  </div>
-</section>
 
 <section class="sec alt">
   <div class="wrap">
@@ -563,10 +549,8 @@ footer.site p{max-width:64ch}
         <p class="lede">Tell me what you need and when you're free. You'll get a confirmation with what to keep ready.</p>
       </div>
       <div class="contact-lines">
-        <div><strong>WhatsApp</strong><span id="waTxt">+91 XXXXX XXXXX</span><button class="btn btn-ghost btn-small" type="button" data-copy="waTxt">Copy</button></div>
         <div><strong>Email</strong><span id="mailTxt">mausambhr@gmail.com</span><button class="btn btn-ghost btn-small" type="button" data-copy="mailTxt">Copy</button></div>
         <div><strong>Instagram</strong><span id="igTxt">@dietitianmausam</span><a class="btn btn-ghost btn-small" href="https://www.instagram.com/dietitianmausam" target="_blank" rel="noopener">Open</a></div>
-        <p class="small">The WhatsApp number is a placeholder.</p>
       </div>
     </div>
     <form class="card" id="bookForm" novalidate>
@@ -607,9 +591,10 @@ footer.site p{max-width:64ch}
         <div style="display:flex;gap:10px"><button class="btn btn-ghost" type="button" id="back2">Back</button><button class="btn btn-primary" type="submit">Request my consult</button></div>
       </div>
       <div id="bdone" class="bdone" hidden>
-        <span class="done-big">Request ready.</span>
+        <span class="done-big">Almost done.</span>
         <p id="doneTxt"></p>
-        <p class="small">Preview site: nothing was sent. On the live site this step goes to the practice's booking system.</p>
+        <a class="btn btn-primary" id="sendMail" href="#" style="justify-self:start">Send my request by email</a>
+        <p class="small">This opens your email app with everything filled in. Prefer Instagram? Message <a href="https://www.instagram.com/dietitianmausam" target="_blank" rel="noopener">@dietitianmausam</a> with the same details.</p>
         <button class="btn btn-ghost btn-small" type="button" id="restart" style="justify-self:start">Start again</button>
       </div>
     </form>
@@ -848,7 +833,9 @@ $('#bookForm').addEventListener('submit',e=>{e.preventDefault();
   if(!name||ph.replace(/\D/g,'').length<7){$('#bErr').hidden=false;return}
   $('#bErr').hidden=true;
   const need=document.querySelector('input[name=need]:checked').value,when=document.querySelector('input[name=when]:checked').value;
-  $('#doneTxt').textContent=`${name}, your request: ${need}, by ${$('#mode').value.toLowerCase()}, ${when.toLowerCase()} slots${$('#tz').value?' ('+$('#tz').value+')':''}. Confirmation would go to ${ph}.`;
+  $('#doneTxt').textContent=`${name}, your request: ${need}, by ${$('#mode').value.toLowerCase()}, ${when.toLowerCase()} slots${$('#tz').value?' ('+$('#tz').value+')':''}. I'll reply to confirm a time. My WhatsApp: ${ph}.`;
+  const body=`Hello Dt. Mausam,\n\nI'd like to book a consult.\nName: ${name}\nNeed: ${need}\nFormat: ${$('#mode').value}\nPreferred time: ${when}${$('#tz').value?' ('+$('#tz').value+')':''}\nWhatsApp: ${ph}\n\nThank you!`;
+  $('#sendMail').href='mailto:mausambhr@gmail.com?subject='+encodeURIComponent('Consult request: '+name)+'&body='+encodeURIComponent(body);
   show(3)});
 $('#restart').onclick=()=>show(0);
 $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=$('#'+b.dataset.copy).textContent;copyText(t,ok=>{const o=b.textContent;b.textContent=ok?'Copied':'Select to copy';setTimeout(()=>b.textContent=o,1800)})}));
